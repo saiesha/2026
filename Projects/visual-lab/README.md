@@ -16,7 +16,7 @@ VisualLab is an interactive knowledge, computation and visualization studio. Its
 
 ### Symbolic math engine
 - Evaluate, simplify, factor, expand, differentiate, integrate and solve.
-- Powered by Nerdamer on the server; no model-generated code is executed.
+- Powered by the Nerdamer browser bundle; expressions are processed locally in the browser. No model-generated code is executed.
 - Optional Wolfram|Alpha API mode via a server-side `WOLFRAM_APP_ID` environment variable.
 
 ### Knowledge explorer
@@ -51,7 +51,7 @@ The Vercel project root is `Projects/visual-lab`. Pushes to `main` trigger deplo
 
 ## Current boundaries
 
-This is an expanding foundation, not yet a complete Wolfram Alpha replacement or universal scientific renderer. The knowledge explorer searches Wikipedia on demand and follows article links; it does not ingest all mathematics literature. Symbolic math coverage is bounded by Nerdamer and optional Wolfram API access. Protein rendering, paper full-text retrieval, OCR/figure extraction, graph/backtracking visualizers, numerical ODE/PDE solvers and proof checking remain future modules.
+This is an expanding foundation, not yet a complete Wolfram Alpha replacement or universal scientific renderer. The knowledge explorer searches Wikipedia on demand and follows article links; it does not ingest all mathematics literature. Symbolic math coverage is bounded by Nerdamer and optional Wolfram API access. The Nerdamer bundle is loaded from jsDelivr, so the symbolic engine requires an internet connection on first load. Protein rendering, paper full-text retrieval, OCR/figure extraction, graph/backtracking visualizers, numerical ODE/PDE solvers and proof checking remain future modules.
 
 ## Roadmap
 
