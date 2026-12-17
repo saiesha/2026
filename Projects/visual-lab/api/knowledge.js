@@ -6,7 +6,7 @@ module.exports=async function(req,res){
  if(req.method!=="GET"){res.setHeader("Allow","GET");return res.status(405).json({error:"Method not allowed"});}
  const q=String(req.query?.q||"").trim().slice(0,140);if(q.length<2)return res.status(400).json({error:"Search for a topic using at least two characters."});
  const key=q.toLowerCase(),cached=getCache(key);if(cached)return res.status(200).json(cached);
- const headers={"Api-User-Agent":"VisualLab/0.3 (educational mathematics and science explorer; contact via GitHub repository)","Accept":"application/json"};
+ const headers={"User-Agent":"VisualLab/0.3 (educational mathematics and science explorer; https://github.com/saiesha/2026)","Api-User-Agent":"VisualLab/0.3 (educational mathematics and science explorer; https://github.com/saiesha/2026)","Accept":"application/json"};
  try{
   const searchUrl="https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch="+encodeURIComponent(q)+"&srlimit=8&format=json&origin=*";
   const sr=await fetch(searchUrl,{headers});if(!sr.ok)throw Error("Wikipedia search is temporarily unavailable.");const sj=await sr.json();
