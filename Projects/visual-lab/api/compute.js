@@ -9,6 +9,15 @@ module.exports=async function(req,res){
  if(!/^[a-zA-Z][a-zA-Z0-9_]*$/.test(variable))return res.status(400).json({error:"Variable must be a simple identifier."});
  try{
   let result;
+  if(operation==="wolfram"){
+   const appid=process.env.WOLFRAM_APP_ID;
+   if(!appid)return res.status(503).json({error:"Wolfram|Alpha is not connected yet. Add WOLFRAM_APP_ID in Vercel environment settings; the local symbolic engine remains available."});
+   const url="https://api.wolframalpha.com/v2/query?input="+encodeURIComponent(expression)+"&output=json&format=plaintext&appid="+encodeURIComponent(appid);
+   const wr=await fetch(url);if(!wr.ok)return res.status(502).json({error:"Wolfram|Alpha request failed."});
+   const wj=await wr.json();if(!wj.queryresult?.success)return res.status(422).json({error:"Wolfram|Alpha could not interpret this query."});
+   const pods=(wj.queryresult.pods||[]).map(p=>({title:p.title,text:(p.subpods||[]).map(s=>s.plaintext).filter(Boolean).join("\\n")})).filter(p=>p.text);
+   return res.status(200).json({operation,expression,result:pods.map(p=>p.title+"\\n"+p.text).join("\\n\\n").slice(0,8000),engine:"Wolfram|Alpha API",note:"Results returned by Wolfram|Alpha. Review assumptions and interpretation; not every topic is available through every API tier."});
+  }
   switch(operation){
    case "evaluate": result=nerdamer(expression).evaluate().text();break;
    case "simplify": result=nerdamer(expression).simplify().toString();break;
