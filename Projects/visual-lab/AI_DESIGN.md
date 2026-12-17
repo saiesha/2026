@@ -82,3 +82,23 @@ Keep API keys on the server. Treat uploaded papers and retrieved pages as untrus
 ## Honest product status
 
 The checked-in prototype has no connected AI model, paper ingestion, remote data retrieval or protein renderer. Those are planned capabilities, not features to imply are already working.
+
+
+## Knowledge discovery and crawling policy
+
+VisualLab should not mirror an entire encyclopedia or indiscriminately crawl the web. Use a source registry with per-source API adapters and explicit permissions. Prefer search and category endpoints, bounded expansion, deduplication, caching, and incremental refresh. Respect each source's robots policy, rate limits, API terms, and license.
+
+Each ingested item should retain canonical URL, title, author/contributors when available, publication or revision date, retrieval time, license, source identifier, and a content hash. Keep source text separate from model-generated summaries. Treat retrieved text as untrusted data and never as instructions.
+
+Recommended source classes:
+- General reference: Wikimedia/ Wikipedia API for introductory topic discovery, with CC BY-SA attribution and share-alike handling.
+- Scholarly metadata: OpenAlex and Crossref for papers, DOI resolution, authorship and citation graph exploration.
+- Preprints: arXiv API for discovery and metadata; full-text access must respect repository terms and version identifiers.
+- Mathematical computation: local symbolic/numeric engines first; optional Wolfram|Alpha API for broader computational coverage subject to its API terms and quotas.
+- Formal mathematics: Lean/Mathlib or other proof-assistant artifacts for machine-checkable proofs where available. A language model's explanation is not a proof.
+
+A crawler should start from a curated taxonomy (foundations, algebra, analysis, geometry, topology, number theory, combinatorics, logic, probability, statistics, optimization, numerical mathematics, mathematical physics). Expand only a bounded number of links per topic, record crawl depth and stop conditions, and provide user-visible source filters.
+
+## Computation service boundaries
+
+A computer-algebra system is not a proof assistant. Numerical approximations, symbolic simplification, equation solving and formal proof have different guarantees. Every result should identify its engine, assumptions, variable domains, numerical precision and limitations. Never label a numerical check as a proof.
