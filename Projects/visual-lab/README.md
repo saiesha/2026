@@ -8,16 +8,17 @@ VisualLab is an interactive visualization studio for algorithms, mathematics and
 - Executable bubble, selection and insertion sort traces with measured comparison/write counts.
 - Ulam spiral with prime highlighting, Archimedean spiral and a function plot.
 - AI planning API at `POST /api/visualize`, using Vercel AI Gateway's OpenAI-compatible Chat Completions endpoint and server-side structured-response validation.
+- The API prefers Vercel OIDC (`VERCEL_OIDC_TOKEN`, automatically provided to configured Vercel deployments) and supports an optional `AI_GATEWAY_API_KEY` for local or non-Vercel hosting.
 - Research intake uses only the supplied reference and excerpt; the planner must state missing evidence and limitations.
 - No model-generated JavaScript or HTML is executed.
 
 ## Run locally
 
-Install the Vercel CLI and run `vercel dev` from this folder. Configure `AI_GATEWAY_API_KEY` and `AI_GATEWAY_MODEL` in Vercel project environment variables or an untracked local `.env.local`. Choose an exact model ID currently available in AI Gateway. Never commit credentials. The deterministic visualizers work without AI configuration.
+Install the Vercel CLI and run `vercel dev` from this folder. For local AI requests, use `vercel link` and `vercel env pull` to obtain a development OIDC token, or configure an untracked `.env.local` with `AI_GATEWAY_API_KEY` and `AI_GATEWAY_MODEL`. Never commit credentials. The deterministic visualizers work without AI configuration.
 
 ## Deploy
 
-Import `saiesha/2026` into Vercel and set the project Root Directory to `Projects/visual-lab`. Add `AI_GATEWAY_API_KEY` and `AI_GATEWAY_MODEL` as encrypted environment variables for Preview and Production, then deploy.
+The Vercel project is configured with Root Directory `Projects/visual-lab`. Set `AI_GATEWAY_MODEL` to an exact model ID currently available in AI Gateway. OIDC is enabled for deployed functions; alternatively add an encrypted `AI_GATEWAY_API_KEY` to Preview and Production. The model currently selected for this project is `openai/gpt-5.4-mini`. Never put credentials in source control.
 
 ## Important boundaries
 
