@@ -22,7 +22,7 @@ VisualLab is an interactive knowledge, computation and visualization studio. Its
 ### Knowledge explorer
 - On-demand Wikipedia search and article previews.
 - Related article links for exploratory browsing.
-- Source links and licensing/attribution guidance.
+- Source links, related-concept exploration and licensing/attribution guidance.\n\n### Scholarly discovery\n- Crossref bibliographic metadata search for papers and DOI links.\n- Paper records can be handed into the existing research workspace for AI-assisted planning.\n- Metadata search does not imply full-text access or validate the paper.
 - Uses Wikimedia's public MediaWiki API; this is a bounded, user-initiated explorer, not a bulk crawler or a mirror of Wikipedia.
 
 ### AI visualization planner
