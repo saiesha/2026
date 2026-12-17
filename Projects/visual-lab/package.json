@@ -1,10 +1,10 @@
 {
   "name": "visuallab",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "private": true,
   "description": "Interactive evidence-aware visualizations for algorithms, mathematics and research.",
   "engines": {
-    "node": ">=20"
+    "node": "22.x"
   },
   "scripts": {
     "dev": "vercel dev",
