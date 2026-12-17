@@ -1,33 +1,64 @@
 # VisualLab
 
-VisualLab is an interactive visualization studio for algorithms, mathematics and scientific research. Its core principle: **the representation follows the subject**. A sorting trace, mathematical object, research dataset and molecular structure need different renderers and different validation.
+VisualLab is an interactive knowledge, computation and visualization studio. Its central idea is that the representation follows the subject: algorithm traces, symbolic mathematics, article knowledge, research evidence and molecular structures each need different data and validation.
 
-## Current implementation
+## Implemented
 
-- Responsive single-page frontend; no client framework or build step.
-- Executable bubble, selection and insertion sort traces with measured comparison/write counts.
-- Ulam spiral with prime highlighting, Archimedean spiral and a function plot.
-- AI planning API at `POST /api/visualize`, using Vercel AI Gateway's OpenAI-compatible Chat Completions endpoint and server-side structured-response validation.
-- The API prefers Vercel OIDC (`VERCEL_OIDC_TOKEN`, automatically provided to configured Vercel deployments) and supports an optional `AI_GATEWAY_API_KEY` for local or non-Vercel hosting.
-- Research intake uses only the supplied reference and excerpt; the planner must state missing evidence and limitations.
-- No model-generated JavaScript or HTML is executed.
+### Algorithm visualizer
+- Bubble, selection, insertion, quick, merge and heap sort.
+- Step-by-step traces with comparisons, writes/swaps and complexity notes.
+- Adjustable input size and animation speed.
 
-## Run locally
+### Mathematical playground
+- Ulam spiral with prime highlighting.
+- Archimedean spiral.
+- Function plot.
 
-Install the Vercel CLI and run `vercel dev` from this folder. For local AI requests, use `vercel link` and `vercel env pull` to obtain a development OIDC token, or configure an untracked `.env.local` with `AI_GATEWAY_API_KEY` and `AI_GATEWAY_MODEL`. Never commit credentials. The deterministic visualizers work without AI configuration.
+### Symbolic math engine
+- Evaluate, simplify, factor, expand, differentiate, integrate and solve.
+- Powered by Nerdamer on the server; no model-generated code is executed.
+- Optional Wolfram|Alpha API mode via a server-side `WOLFRAM_APP_ID` environment variable.
 
-## Deploy
+### Knowledge explorer
+- On-demand Wikipedia search and article previews.
+- Related article links for exploratory browsing.
+- Source links and licensing/attribution guidance.
+- Uses Wikimedia's public MediaWiki API; this is a bounded, user-initiated explorer, not a bulk crawler or a mirror of Wikipedia.
 
-The Vercel project is configured with Root Directory `Projects/visual-lab`. Set `AI_GATEWAY_MODEL` to an exact model ID currently available in AI Gateway. OIDC is enabled for deployed functions; alternatively add an encrypted `AI_GATEWAY_API_KEY` to Preview and Production. The model currently selected for this project is `openai/gpt-5.4-mini`. Never put credentials in source control.
+### AI visualization planner
+- Typed visualization plans through Vercel AI Gateway.
+- The model selects a representation and states data requirements, validation and limitations.
+- The planner must not fabricate proof, experimental values, molecular coordinates or citations.
 
-## Important boundaries
+## Local development
 
-This is a working foundation, not yet an all-domain scientific renderer. The AI creates a typed visualization plan; only sorting and mathematical renderers are implemented. Protein rendering requires actual PDB/mmCIF coordinates and a molecular renderer. Research figure reconstruction requires paper retrieval/OCR and provenance. Unsolved conjectures must remain explicitly unproved unless an accepted proof is supplied and independently checked. See [AI_DESIGN.md](./AI_DESIGN.md) for architecture and roadmap.
+Install the Vercel CLI and run `vercel dev` from this directory. Set `AI_GATEWAY_MODEL` and configure Vercel OIDC or an `AI_GATEWAY_API_KEY` for AI planning. Optional integrations:
+- `WOLFRAM_APP_ID` — enables Wolfram|Alpha API queries. Wolfram offers limited free non-commercial API access; review its current terms and pricing before production use.
+- Never commit secrets. Use Vercel environment settings or an untracked `.env.local`.
 
-## Next engineering milestones
+The deterministic algorithm, symbolic math and Wikipedia features do not require an AI model. The symbolic engine works without a Wolfram key.
 
-1. N-Queens/backtracking and graph algorithm renderers.
-2. Typed visualization-spec schema with per-renderer validators and test fixtures.
-3. Trusted data connectors for papers, datasets and PDB/mmCIF.
-4. 3D molecular renderer and numerical simulation engines.
-5. Retrieval/citation layer, user sessions, quotas and observability.
+## Deploy on Vercel
+
+The Vercel project root is `Projects/visual-lab`. Pushes to `main` trigger deployments. Functions run in the configured Mumbai region.
+
+## Data and licensing principles
+
+- Wikipedia content is generally available under CC BY-SA, with attribution and share-alike obligations; individual media may have separate licenses. Preserve article links and attribution.
+- Respect Wikimedia's API identification, rate-limit and robot policies. Do not recursively scrape the entire site or bypass limits.
+- Prefer primary literature, official datasets and domain-specific repositories when a mathematical or scientific claim needs verification.
+- Keep source, version, license, retrieval date and transformation provenance with imported data.
+
+## Current boundaries
+
+This is an expanding foundation, not yet a complete Wolfram Alpha replacement or universal scientific renderer. The knowledge explorer searches Wikipedia on demand and follows article links; it does not ingest all mathematics literature. Symbolic math coverage is bounded by Nerdamer and optional Wolfram API access. Protein rendering, paper full-text retrieval, OCR/figure extraction, graph/backtracking visualizers, numerical ODE/PDE solvers and proof checking remain future modules.
+
+## Roadmap
+
+1. Add algorithm families: searching, graph traversal, shortest paths, dynamic programming, recursion and backtracking.
+2. Add math modules: linear algebra, number theory, probability/statistics, discrete math, geometry, calculus, differential equations and numerical methods.
+3. Build a curated topic graph and persistent search index from licensed/open sources.
+4. Add primary-source discovery (OpenAlex, Crossref, arXiv) and structured citation metadata.
+5. Add proof-assistant integration and explicit conjecture/proof status.
+6. Add PDB/mmCIF parsing and a validated 3D molecular renderer.
+7. Add richer numerical computation and domain-specific scientific simulation.
