@@ -1,43 +1,32 @@
 # VisualLab
 
-**From ideas to visualizations.** An experimental, AI-assisted workspace for exploring algorithms, mathematics and scientific research.
+VisualLab is an interactive visualization studio for algorithms, mathematics and scientific research. Its core principle: **the representation follows the subject**. A sorting trace, mathematical object, research dataset and molecular structure need different renderers and different validation.
+
+## Current implementation
+
+- Responsive single-page frontend; no client framework or build step.
+- Executable bubble, selection and insertion sort traces with measured comparison/write counts.
+- Ulam spiral with prime highlighting, Archimedean spiral and a function plot.
+- AI planning API at `POST /api/visualize`, using Vercel AI Gateway's OpenAI-compatible Chat Completions endpoint and server-side structured-response validation.
+- Research intake uses only the supplied reference and excerpt; the planner must state missing evidence and limitations.
+- No model-generated JavaScript or HTML is executed.
 
 ## Run locally
-Open `index.html` in a modern browser. The current prototype is dependency-free and runs entirely on the client.
 
-## Current prototype
-- Sorting laboratory: bubble, selection and insertion sort, with animated operations and adjustable array size/speed.
-- Mathematical playground: Ulam spiral with prime highlighting and an Archimedean spiral with adjustable sampling range.
-- Research workspace: paper-to-visualization brief and examples of scientific visualization categories.
-- AI Studio: turns a natural-language request into a draft visualization brief/specification. It does **not** call an AI model yet.
+Install the Vercel CLI and run `vercel dev` from this folder. Configure `AI_GATEWAY_API_KEY` and `AI_GATEWAY_MODEL` in Vercel project environment variables or an untracked local `.env.local`. Choose an exact model ID currently available in AI Gateway. Never commit credentials. The deterministic visualizers work without AI configuration.
 
-## Product direction
-VisualLab should support three layers:
-1. **Deterministic visualizers** for known algorithms and mathematical models.
-2. **Domain adapters** for scientific data (for example, PDB/mmCIF protein structures, simulation outputs and research datasets).
-3. **AI orchestration** that interprets requests and produces a typed, validated visualization specification—not arbitrary executable code.
+## Deploy
 
-Read [AI_DESIGN.md](./AI_DESIGN.md) before implementing model integration.
+Import `saiesha/2026` into Vercel and set the project Root Directory to `Projects/visual-lab`. Add `AI_GATEWAY_API_KEY` and `AI_GATEWAY_MODEL` as encrypted environment variables for Preview and Production, then deploy.
 
-## Accuracy principles
-- Never treat a plausible-looking picture as evidence of correctness.
-- Preserve units, coordinate systems, assumptions and data provenance.
-- Validate algorithms against known invariants and scientific models against domain-specific validators.
-- Show source, uncertainty and limitations beside generated results.
-- Do not fabricate missing experimental data or molecular coordinates.
+## Important boundaries
 
-## Roadmap
-- [x] Initial interactive sorting visualizer
-- [x] Ulam and Archimedean spiral generators
-- [x] Research visualization workflow concept
-- [x] AI specification prototype
-- [ ] Backtracking visualizer (N-Queens / maze)
-- [ ] Graph and pathfinding visualizers
-- [ ] Reusable visualization-spec schema and renderer registry
-- [ ] AI backend with structured output and tool routing
-- [ ] Paper ingestion, citation/provenance tracking and figure/data extraction
-- [ ] Scientific adapters, starting with molecular structures
-- [ ] Automated correctness and regression test suite
+This is a working foundation, not yet an all-domain scientific renderer. The AI creates a typed visualization plan; only sorting and mathematical renderers are implemented. Protein rendering requires actual PDB/mmCIF coordinates and a molecular renderer. Research figure reconstruction requires paper retrieval/OCR and provenance. Unsolved conjectures must remain explicitly unproved unless an accepted proof is supplied and independently checked. See [AI_DESIGN.md](./AI_DESIGN.md) for architecture and roadmap.
 
-## Status
-Early prototype / active development. No AI provider, paper retrieval service or scientific data backend is connected yet.
+## Next engineering milestones
+
+1. N-Queens/backtracking and graph algorithm renderers.
+2. Typed visualization-spec schema with per-renderer validators and test fixtures.
+3. Trusted data connectors for papers, datasets and PDB/mmCIF.
+4. 3D molecular renderer and numerical simulation engines.
+5. Retrieval/citation layer, user sessions, quotas and observability.
