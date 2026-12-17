@@ -1,4 +1,4 @@
-const nerdamer = require("nerdamer/all");
+const nerdamer = require("nerdamer");
 const clean=(v,n=500)=>typeof v==="string"?v.trim().slice(0,n):"";
 module.exports=async function(req,res){
  res.setHeader("Cache-Control","no-store");
@@ -20,12 +20,12 @@ module.exports=async function(req,res){
   }
   switch(operation){
    case "evaluate": result=nerdamer(expression).evaluate().text();break;
-   case "simplify": result=nerdamer(expression).simplify().toString();break;
-   case "factor": result=nerdamer.factor(expression).toString();break;
-   case "expand": result=nerdamer.expand(expression).toString();break;
-   case "differentiate": result=nerdamer.diff(expression,variable).toString();break;
-   case "integrate": result=nerdamer.integrate(expression,variable).toString()+" + C";break;
-   case "solve": result=JSON.stringify(nerdamer.solve(expression,variable));break;
+   case "simplify": result=nerdamer.simplify(expression).text();break;
+   case "factor": result=nerdamer.factor(expression).text();break;
+   case "expand": result=nerdamer.expand(expression).text();break;
+   case "differentiate": result=nerdamer.diff(expression,variable).text();break;
+   case "integrate": result=nerdamer.integrate(expression,variable).text()+" + C";break;
+   case "solve": result=nerdamer.solve(expression,variable).text();break;
    default:return res.status(400).json({error:"Unsupported operation."});
   }
   if(typeof result!=="string"||result.length>5000)throw Error("Result is too large to display.");
