@@ -1,15 +1,15 @@
 class Solution {
 public:
     vector<int> replaceElements(vector<int>& arr) {
-        int temp = arr[arr.size() - 1];
-        arr[arr.size() - 1] = -1;
+        int n = arr.size()-1;
+        int maxR = arr[n];
+        arr[n] = -1;
 
-        for(int i = arr.size()-2; i >= 0; i--)
+        for(int i = n-1; i >= 0; i--)
         {
-            int t = arr[i];
+            int temp = maxR; // Store for updating the current element with the max element from right till now.
+            maxR = max(arr[i], maxR); //The max right is updated with new maximum value
             arr[i] = temp;
-            if(t > temp)
-            temp = t;
         }
 
         return arr;
