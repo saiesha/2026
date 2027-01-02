@@ -10,36 +10,36 @@ public:
             if((i>0) && (nums[i]==nums[i-1]))
             continue;
 
-            int l = i+1;
-            int r = n-1;
+            int left = i+1;
+            int right = n-1;
 
-            while(l<r)
+            while(left<right)
             {
-                int sum = nums[i]+nums[l]+nums[r];
+                int sum = nums[i]+nums[left]+nums[right];
 
                 if(sum == 0)
                 {
-                    answers.push_back({nums[i], nums[l], nums[r]});
+                    answers.push_back({nums[i], nums[left], nums[right]});
 
-                    l++;
-                    r--;
+                    left++;
+                    right--;
 
-                    while((l<r) && (nums[l] == nums[l-1]))
+                    while((left<right) && (nums[left] == nums[left-1]))
                     {
-                        l++;
+                        left++;
                     }
-                    while((l<r) && (nums[r] == nums[r+1]))
+                    while((left<right) && (nums[right] == nums[right+1]))
                     {
-                        r--;
+                        right--;
                     }
                 }
                 else if(sum < 0)
                 {
-                    l++;
+                    left++;
                 }
                 else
                 {
-                    r--;
+                    right--;
                 }
             }
         }
